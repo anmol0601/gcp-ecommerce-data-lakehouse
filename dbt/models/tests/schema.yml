@@ -1,0 +1,71 @@
+version: 2
+
+sources:
+  - name: staging_schema
+    database: your-gcp-project-id
+    schema: staging_schema
+    tables:
+      - name: transactions_external
+      - name: customers_external
+      - name: products_external
+      - name: orders_external
+      - name: order_items_external
+      - name: payments_external
+      - name: shipments_external
+      - name: web_events_external
+      - name: inventory_snapshots_external
+
+models:
+  - name: stg_transactions
+    description: "Deduplicated and typed transactions from external Parquet table"
+    columns:
+      - name: transaction_id
+        description: "Primary key — unique transaction identifier"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+      - name: quantity
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Deduplicated and cleaned customer records"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension with SCD Type 2 history"
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: fact_transactions
+    description: "Grain: one row per transaction"
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_sk
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null

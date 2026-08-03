@@ -1,0 +1,32 @@
+name: 'ecommerce_lakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ecommerce_lakehouse'
+
+model-paths: ["models"]
+test-paths: ["models/tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  ecommerce_lakehouse:
+    staging:
+      +schema: staging_schema
+      +materialized: table
+      +tags: ["staging"]
+    marts:
+      +schema: analytics_schema
+      +materialized: table
+      +tags: ["marts"]
+    curated:
+      +schema: curated_marts
+      +materialized: table
+      +tags: ["curated"]
+
+vars:
+  project_id: "your-gcp-project-id"
+  start_date: "2025-01-01"

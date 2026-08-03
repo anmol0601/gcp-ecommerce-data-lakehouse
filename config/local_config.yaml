@@ -1,0 +1,41 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# local_config.yaml — settings for running the pipeline locally (no GCP needed)
+# ──────────────────────────────────────────────────────────────────────────────
+
+pipeline:
+  env: local
+  seed: 42
+  log_level: INFO
+
+paths:
+  source_dir: data/source/sample
+  raw_dir: data/raw
+  processed_dir: data/processed
+  staging_dir: data/staging
+  curated_dir: data/curated
+
+data_generation:
+  num_customers: 1000
+  num_products: 200
+  num_orders: 5000
+  num_transactions: 8000
+  num_web_events: 20000
+  date_range_start: "2025-01-01"
+  date_range_end: "2026-07-31"
+
+ingestion:
+  mock_api_mode: true
+  api_base_url: "https://api.example.com"
+  api_token: "replace_with_demo_token"
+  page_size: 100
+  max_retries: 3
+  retry_backoff_seconds: 2
+
+partitioning:
+  partition_cols: [year, month, day]
+  parquet_compression: snappy
+
+data_quality:
+  fail_on_error: false
+  report_output: data/staging/dq_report.json
+  freshness_threshold_hours: 48

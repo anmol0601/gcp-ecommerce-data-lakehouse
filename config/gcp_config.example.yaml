@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# gcp_config.example.yaml — GCP deployment config template.
+# Copy to gcp_config.yaml (gitignored) and fill in your real values.
+# ──────────────────────────────────────────────────────────────────────────────
+
+gcp:
+  project_id: your-gcp-project-id
+  region: us-central1
+  zone: us-central1-a
+
+gcs:
+  raw_bucket: ecommerce-raw
+  processed_bucket: ecommerce-processed
+  raw_prefix: ""
+  processed_prefix: ""
+
+bigquery:
+  staging_dataset: staging_schema
+  analytics_dataset: analytics_schema
+  curated_dataset: curated_marts
+  location: US
+
+cloud_functions:
+  runtime: python311
+  memory_mb: 512
+  timeout_seconds: 540
+  entry_point: transform_raw_to_processed
+
+cloud_composer:
+  environment_name: ecommerce-lakehouse-composer
+  dag_bucket: your-composer-dag-bucket
+
+service_account:
+  # Path to service account key — never commit the actual file.
+  # Use Workload Identity Federation in production instead of key files.
+  key_path: /path/to/service-account.json  # gitignored

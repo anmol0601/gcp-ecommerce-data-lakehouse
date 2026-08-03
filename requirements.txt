@@ -1,0 +1,31 @@
+# Core data engineering dependencies
+pandas>=2.0.0
+pyarrow>=14.0.0
+faker>=24.0.0
+pyyaml>=6.0.1
+requests>=2.31.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+tenacity>=8.2.0
+
+# ── Optional / Heavy Dependencies ──────────────────────────────────────────────
+# Install these only when deploying to GCP or running dbt transformations.
+# They are NOT required for local pipeline execution or pytest.
+#
+# GCP clients:
+#   google-cloud-storage>=2.14.0
+#   google-cloud-bigquery>=3.13.0
+#   google-cloud-bigquery-storage>=2.24.0
+#
+# Airflow (use the Cloud Composer managed environment on GCP):
+#   apache-airflow>=2.8.0
+#   apache-airflow-providers-google>=10.14.0
+#
+# dbt (run transformations against a real BigQuery dataset):
+#   dbt-core>=1.7.0
+#   dbt-bigquery>=1.7.0

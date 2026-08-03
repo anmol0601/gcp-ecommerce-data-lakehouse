@@ -1,0 +1,27 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# profiles.example.yml — copy to ~/.dbt/profiles.yml and fill in real values.
+# NEVER commit the real profiles.yml to version control.
+# ──────────────────────────────────────────────────────────────────────────────
+
+ecommerce_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account        # or oauth, or application-default
+      project: your-gcp-project-id
+      dataset: staging_schema
+      location: US
+      threads: 4
+      timeout_seconds: 300
+      keyfile: /path/to/service-account.json   # gitignored — never commit
+
+    prod:
+      type: bigquery
+      method: service-account
+      project: your-gcp-project-id
+      dataset: analytics_schema
+      location: US
+      threads: 8
+      timeout_seconds: 600
+      keyfile: /path/to/service-account.json   # gitignored — never commit
